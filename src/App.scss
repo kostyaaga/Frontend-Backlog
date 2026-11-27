@@ -1,0 +1,142 @@
+$accent: #4f46e5;
+$border: #e2e8f0;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #172033;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.backlog {
+  width: min(680px, calc(100% - 24px));
+  margin: clamp(16px, 6vw, 64px) auto;
+  padding: clamp(16px, 5vw, 32px);
+  background: white;
+  border: 1px solid $border;
+  border-radius: 20px;
+
+  h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); }
+  p { color: #475569; }
+
+  button, input { font: inherit; }
+  button {
+    padding: 8px 12px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: white;
+    color: inherit;
+    cursor: pointer;
+
+    &:disabled { opacity: .55; cursor: default; }
+    &:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
+  }
+}
+
+.topic-form, .topic-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px;
+}
+
+.topic-form {
+  input {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid $border;
+    border-radius: 8px;
+  }
+
+  button { background: $accent; color: white; }
+}
+
+.topic-filters button[aria-pressed='true'] {
+  background: #eef2ff;
+  border-color: $accent;
+  color: #3730a3;
+}
+
+.topic-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid $border;
+  border-radius: 10px;
+
+  label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  span { overflow-wrap: anywhere; }
+  input { accent-color: $accent; }
+  input:checked + span { color: #64748b; text-decoration: line-through; }
+  .topic-delete { color: #b91c1c; }
+}
+
+.topic-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+
+  label,
+  .backlog-message {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.backlog .backlog-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+.backlog .backlog-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.topic-status {
+  justify-self: start;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.topic-status--completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+@media (max-width: 420px) {
+  .topic-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+
+    > label {
+      grid-column: 1 / -1;
+    }
+  }
+}
