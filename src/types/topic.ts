@@ -1,9 +1,9 @@
-type Topic = {
+export type Topic = {
     title: string;
     completed: boolean;
     id: string;
 }
 
-type NewTopic = Pick<Topic, 'title' | 'completed'>
+export type NewTopic = Pick<Topic, 'title' | 'completed'>
 
-type TopicFilter = 'all' | 'active' | 'completed';
+export type TopicFilter = 'all' | 'active' | 'completed';
